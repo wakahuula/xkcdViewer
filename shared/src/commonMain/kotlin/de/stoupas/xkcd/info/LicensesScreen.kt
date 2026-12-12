@@ -38,16 +38,20 @@ fun LicensesScreen(source: LicenseSource, onBack: () -> Unit) {
                 Text(name, style = MaterialTheme.typography.titleMedium)
                 Text(license, style = MaterialTheme.typography.bodySmall)
             }
-            items(libraries?.libraries.orEmpty(), key = { it.uniqueId }) { library ->
+            val notices = libraryNotices(libraries?.libraries.orEmpty())
+            items(notices, key = { "library:${it.name}:${it.licenses}" }) { notice ->
                 Column {
-                    Text(library.name, style = MaterialTheme.typography.titleMedium)
-                    library.artifactVersion?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                    for (license in library.licenses) {
-                        Text(license.name, style = MaterialTheme.typography.labelLarge)
-                        license.licenseContent?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                        license.url?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                    }
-                    HorizontalDivider(Modifier.padding(top = 16.dp))
+                    Text(notice.name, style = MaterialTheme.typography.titleSmall)
+                    Text("${notice.versions} · ${notice.licenses}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            // Each license text once, after the list of libraries that use it.
+            items(libraries?.libraries.orEmpty().flatMap { it.licenses }.distinctBy { it.hash }, key = { "license:${it.hash}" }) { license ->
+                Column {
+                    HorizontalDivider(Modifier.padding(bottom = 16.dp))
+                    Text(license.name, style = MaterialTheme.typography.titleMedium)
+                    license.url?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    license.licenseContent?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 }
             }
         }
