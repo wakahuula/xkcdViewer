@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="built_by_kmp">Desenvolvido com ❤ e Kotlin Multiplatform por Kosta Stoupas.</string>
+    <string name="platform_action_failed">Não foi possível abrir esta ação. Tente novamente.</string>
+    <string name="back">Voltar</string>
+    <string name="appearance">Aparência</string>
+    <string name="dark_theme">Tema escuro</string>
+    <string name="apply">Aplicar</string>
+    <string name="cache_unknown">Uso do cache indisponível</string>
+    <string name="cache_usage">Memória: %1$d KB · Disco: %2$d KB</string>
+    <string name="clear_favorites_confirmation">Remover todos os favoritos salvos?</string>
+    <string name="app_license_notice">Código do aplicativo: licença MIT. Copyright © 2018 Konstantinos Stoupas.</string>
+    <string name="find_comic">Buscar uma história em quadrinho</string>
+    <string name="comic_number">Número da história</string>
+    <string name="open_comic">Abrir</string>
+    <string name="cancel">Cancelar</string>
+    <string name="more_actions">Mais ações</string>
+    <string name="settings_write_failed">Não foi possível salvar as configurações. As últimas configurações salvas não mudaram.</string>
+    <string name="image_load_failed">Não foi possível carregar a imagem.</string>
+    <string name="settings_import_failed">Não foi possível importar suas configurações. Seus dados não mudaram. Tente novamente antes de continuar.</string>
+    <string name="retry">Tentar novamente</string>
+    <string name="network_error">Não foi possível carregar a história. Verifique sua conexão e tente novamente.</string>
+    <string name="invalid_comic_number">Digite um número de história válido.</string>
+    <string name="comic_not_found">Esta história em quadrinho não foi encontrada.</string>
+    <string name="image_saved">Imagem salva</string>
+    <string name="image_save_failed">Não foi possível salvar a imagem.</string>
+    <string name="show_alt_text">Mostrar texto alternativo</string>
+    <string name="hide_alt_text">Ocultar texto alternativo</string>
+    <string name="library_licenses">Licenças de código aberto</string>
+    <string name="previous_comic">História anterior</string>
+    <string name="next_comic">Próxima história</string>
+    <string name="add_favorite">Adicionar aos favoritos</string>
+    <string name="remove_favorite">Remover dos favoritos</string>
+    <string name="alt_text_hint">Toque e segure a história para ver o texto alternativo.</string>
+</resources>

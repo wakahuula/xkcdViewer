@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="built_by_kmp">Construido con ❤ y Kotlin Multiplatform por Kosta Stoupas.</string>
+    <string name="platform_action_failed">No se pudo abrir esta acción. Inténtalo de nuevo.</string>
+    <string name="back">Atrás</string>
+    <string name="appearance">Apariencia</string>
+    <string name="dark_theme">Tema oscuro</string>
+    <string name="apply">Aplicar</string>
+    <string name="cache_unknown">Uso de caché no disponible</string>
+    <string name="cache_usage">Memoria: %1$d KB · Disco: %2$d KB</string>
+    <string name="clear_favorites_confirmation">¿Eliminar todos los favoritos guardados?</string>
+    <string name="app_license_notice">Código de la app: licencia MIT. Copyright © 2018 Konstantinos Stoupas.</string>
+    <string name="find_comic">Buscar un cómic</string>
+    <string name="comic_number">Número del cómic</string>
+    <string name="open_comic">Abrir cómic</string>
+    <string name="cancel">Cancelar</string>
+    <string name="more_actions">Más acciones</string>
+    <string name="settings_write_failed">No se pudieron guardar los ajustes. Los últimos ajustes guardados no han cambiado.</string>
+    <string name="image_load_failed">No se pudo cargar la imagen.</string>
+    <string name="settings_import_failed">No se pudieron importar tus ajustes. Tus datos no han cambiado. Inténtalo de nuevo antes de continuar.</string>
+    <string name="retry">Reintentar</string>
+    <string name="network_error">No se pudo cargar el cómic. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="invalid_comic_number">Introduce un número de cómic válido.</string>
+    <string name="comic_not_found">No se encontró este cómic.</string>
+    <string name="image_saved">Imagen guardada</string>
+    <string name="image_save_failed">No se pudo guardar la imagen.</string>
+    <string name="show_alt_text">Mostrar texto alternativo</string>
+    <string name="hide_alt_text">Ocultar texto alternativo</string>
+    <string name="library_licenses">Licencias de código abierto</string>
+    <string name="previous_comic">Cómic anterior</string>
+    <string name="next_comic">Cómic siguiente</string>
+    <string name="add_favorite">Añadir a favoritos</string>
+    <string name="remove_favorite">Quitar de favoritos</string>
+    <string name="alt_text_hint">Mantén pulsado el cómic para ver su texto alternativo.</string>
+</resources>

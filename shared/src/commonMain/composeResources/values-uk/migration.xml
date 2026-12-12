@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="built_by_kmp">Зроблено Kosta Stoupas з ❤ та Kotlin Multiplatform.</string>
+    <string name="platform_action_failed">Не вдалося відкрити цю дію. Спробуйте ще раз.</string>
+    <string name="back">Назад</string>
+    <string name="appearance">Вигляд</string>
+    <string name="dark_theme">Темна тема</string>
+    <string name="apply">Застосувати</string>
+    <string name="cache_unknown">Розмір кешу недоступний</string>
+    <string name="cache_usage">Пам'ять: %1$d КБ · Диск: %2$d КБ</string>
+    <string name="clear_favorites_confirmation">Видалити все обране?</string>
+    <string name="app_license_notice">Вихідний код застосунку: ліцензія MIT. Copyright © 2018 Konstantinos Stoupas.</string>
+    <string name="find_comic">Знайти комікс</string>
+    <string name="comic_number">Номер комікса</string>
+    <string name="open_comic">Відкрити комікс</string>
+    <string name="cancel">Скасувати</string>
+    <string name="more_actions">Інші дії</string>
+    <string name="settings_write_failed">Не вдалося зберегти налаштування. Останні збережені налаштування не змінилися.</string>
+    <string name="image_load_failed">Не вдалося завантажити зображення.</string>
+    <string name="settings_import_failed">Не вдалося імпортувати налаштування. Ваші дані не змінилися. Спробуйте ще раз, перш ніж продовжити.</string>
+    <string name="retry">Спробувати ще раз</string>
+    <string name="network_error">Не вдалося завантажити комікс. Перевірте з'єднання та спробуйте ще раз.</string>
+    <string name="invalid_comic_number">Введіть правильний номер комікса.</string>
+    <string name="comic_not_found">Цей комікс не знайдено.</string>
+    <string name="image_saved">Зображення збережено</string>
+    <string name="image_save_failed">Не вдалося зберегти зображення.</string>
+    <string name="show_alt_text">Показати альтернативний текст</string>
+    <string name="hide_alt_text">Сховати альтернативний текст</string>
+    <string name="library_licenses">Ліцензії відкритого ПЗ</string>
+    <string name="previous_comic">Попередній комікс</string>
+    <string name="next_comic">Наступний комікс</string>
+    <string name="add_favorite">Додати в обране</string>
+    <string name="remove_favorite">Видалити з обраного</string>
+    <string name="alt_text_hint">Натисніть і утримуйте комікс, щоб побачити альтернативний текст.</string>
+</resources>

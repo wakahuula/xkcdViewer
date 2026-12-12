@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="built_by_kmp">Fait avec ❤ et Kotlin Multiplatform par Kosta Stoupas.</string>
+    <string name="platform_action_failed">Impossible d'ouvrir cette action. Réessayez.</string>
+    <string name="back">Retour</string>
+    <string name="appearance">Apparence</string>
+    <string name="dark_theme">Thème sombre</string>
+    <string name="apply">Appliquer</string>
+    <string name="cache_unknown">Utilisation du cache indisponible</string>
+    <string name="cache_usage">Mémoire : %1$d Ko · Disque : %2$d Ko</string>
+    <string name="clear_favorites_confirmation">Supprimer tous les favoris enregistrés ?</string>
+    <string name="app_license_notice">Code de l'application : licence MIT. Copyright © 2018 Konstantinos Stoupas.</string>
+    <string name="find_comic">Trouver une bande dessinée</string>
+    <string name="comic_number">Numéro de la bande dessinée</string>
+    <string name="open_comic">Ouvrir</string>
+    <string name="cancel">Annuler</string>
+    <string name="more_actions">Plus d'actions</string>
+    <string name="settings_write_failed">Impossible d'enregistrer vos paramètres. Vos derniers paramètres enregistrés sont inchangés.</string>
+    <string name="image_load_failed">Impossible de charger l'image.</string>
+    <string name="settings_import_failed">Impossible d'importer vos paramètres. Vos données sont inchangées. Réessayez avant de continuer.</string>
+    <string name="retry">Réessayer</string>
+    <string name="network_error">Impossible de charger la bande dessinée. Vérifiez votre connexion et réessayez.</string>
+    <string name="invalid_comic_number">Saisissez un numéro de bande dessinée valide.</string>
+    <string name="comic_not_found">Cette bande dessinée est introuvable.</string>
+    <string name="image_saved">Image enregistrée</string>
+    <string name="image_save_failed">Impossible d'enregistrer l'image.</string>
+    <string name="show_alt_text">Afficher le texte alternatif</string>
+    <string name="hide_alt_text">Masquer le texte alternatif</string>
+    <string name="library_licenses">Licences open source</string>
+    <string name="previous_comic">Bande dessinée précédente</string>
+    <string name="next_comic">Bande dessinée suivante</string>
+    <string name="add_favorite">Ajouter aux favoris</string>
+    <string name="remove_favorite">Retirer des favoris</string>
+    <string name="alt_text_hint">Appuyez longuement sur la bande dessinée pour voir son texte alternatif.</string>
+</resources>

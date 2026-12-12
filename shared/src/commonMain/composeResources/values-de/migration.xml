@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="built_by_kmp">Mit ❤ und Kotlin Multiplatform von Kosta Stoupas gebaut.</string>
+    <string name="platform_action_failed">Die Aktion konnte nicht geöffnet werden. Versuche es noch einmal.</string>
+    <string name="back">Zurück</string>
+    <string name="appearance">Darstellung</string>
+    <string name="dark_theme">Dunkles Design</string>
+    <string name="apply">Übernehmen</string>
+    <string name="cache_unknown">Cache-Belegung nicht verfügbar</string>
+    <string name="cache_usage">Arbeitsspeicher: %1$d KB · Festspeicher: %2$d KB</string>
+    <string name="clear_favorites_confirmation">Alle gespeicherten Favoriten entfernen?</string>
+    <string name="app_license_notice">App-Quellcode: MIT-Lizenz. Copyright © 2018 Konstantinos Stoupas.</string>
+    <string name="find_comic">Comic suchen</string>
+    <string name="comic_number">Comicnummer</string>
+    <string name="open_comic">Comic öffnen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="more_actions">Weitere Aktionen</string>
+    <string name="settings_write_failed">Die Einstellungen konnten nicht gespeichert werden. Die zuletzt gespeicherten Einstellungen bleiben erhalten.</string>
+    <string name="image_load_failed">Das Bild konnte nicht geladen werden.</string>
+    <string name="settings_import_failed">Die Einstellungen konnten nicht importiert werden. Deine Daten bleiben unverändert. Versuche es noch einmal, bevor du fortfährst.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="network_error">Der Comic konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="invalid_comic_number">Gib eine gültige Comicnummer ein.</string>
+    <string name="comic_not_found">Dieser Comic wurde nicht gefunden.</string>
+    <string name="image_saved">Bild gespeichert</string>
+    <string name="image_save_failed">Das Bild konnte nicht gespeichert werden.</string>
+    <string name="show_alt_text">Alt-Text anzeigen</string>
+    <string name="hide_alt_text">Alt-Text ausblenden</string>
+    <string name="library_licenses">Open-Source-Lizenzen</string>
+    <string name="previous_comic">Vorheriger Comic</string>
+    <string name="next_comic">Nächster Comic</string>
+    <string name="add_favorite">Zu Favoriten hinzufügen</string>
+    <string name="remove_favorite">Aus Favoriten entfernen</string>
+    <string name="alt_text_hint">Halte den Comic gedrückt, um den Alt-Text zu sehen.</string>
+</resources>
