@@ -33,27 +33,24 @@ class ComicViewerTest {
         Comic(id, "Test comic", "A long accessible alt text ❤", "https://example.test/$file", "2014", "1", "1")
 
     @Test
-    fun wideComicKeepsAltTextBesideNaturalImageHeight() {
+    fun longPressRevealsAltTextAndReportsIt() {
         val client = HttpClient(MockEngine {
             respond(instrumentation.context.assets.open("viewer_wide.png").use { it.readBytes() }, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "image/png"))
         })
         val loader = ImageLoader.Builder(context).diskCache(null).components { add(KtorNetworkFetcherFactory(client)) }.build()
         var loaded = false
+        var shown = 0
         try {
             compose.setContent {
                 MaterialTheme { CompositionLocalProvider(LocalComicImageLoader provides loader) {
-                    ComicViewer(comic(), true, { loaded = true })
+                    ComicViewer(comic(), true, { loaded = true }, onAltTextShown = { shown++ })
                 } }
             }
             compose.waitUntil(15_000) { loaded }
             compose.waitForIdle()
-            val image = compose.onNodeWithTag("comic_image").fetchSemanticsNode().boundsInRoot
-            val alt = compose.onNodeWithTag("alt_text_button").fetchSemanticsNode().boundsInRoot
-            // Top-aligned 1400x300 content fits inside a stable, full-height zoom viewport.
-            val contentBottom = image.top + image.width * 300f / 1400f
-            assertTrue("Alt text must follow the fitted image, not the viewport bottom", kotlin.math.abs(alt.top - contentBottom) < 24f)
-            compose.onNodeWithTag("alt_text_button").assertIsDisplayed().performClick()
+            compose.onNodeWithTag("comic_image").performTouchInput { longClick(Offset(center.x, 40f)) }
             compose.onNodeWithText("A long accessible alt text ❤").assertIsDisplayed()
+            assertEquals(1, shown)
         } finally { loader.shutdown(); client.close() }
     }
 
@@ -81,10 +78,7 @@ class ComicViewerTest {
             val scale = image.config[SemanticsProperties.StateDescription].removeSuffix("%").toInt()
             assertTrue("Wide image must remain zoomed", scale > 100)
             assertEquals("Zoom must not resize its viewport and interrupt gestures", originalHeight, image.boundsInRoot.height, 1f)
-            val alt = compose.onNodeWithTag("alt_text_button").fetchSemanticsNode().boundsInRoot
-            assertTrue("Zoomed image must have the full reading area before the alt button", alt.top >= image.boundsInRoot.bottom)
             compose.onNodeWithText("A long accessible alt text ❤").assertDoesNotExist()
-            compose.onNodeWithTag("alt_text_button").assertIsDisplayed()
         } finally { loader.shutdown(); client.close() }
     }
 
@@ -110,31 +104,6 @@ class ComicViewerTest {
     }
 
     @Test
-    fun tallComicLeavesRoomForLargeAltTextLabel() {
-        val client = HttpClient(MockEngine {
-            respond(instrumentation.context.assets.open("viewer_tall.png").use { it.readBytes() }, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "image/png"))
-        })
-        val loader = ImageLoader.Builder(context).diskCache(null).components { add(KtorNetworkFetcherFactory(client)) }.build()
-        var loaded = false
-        try {
-            compose.setContent {
-                DeviceConfigurationOverride(DeviceConfigurationOverride.ForcedSize(DpSize(240.dp, 500.dp)) then DeviceConfigurationOverride.FontScale(4f)) {
-                    MaterialTheme { CompositionLocalProvider(LocalComicImageLoader provides loader) {
-                        ComicViewer(comic(12, "viewer_tall.png"), true, { loaded = true })
-                    } }
-                }
-            }
-            compose.waitUntil(15_000) { loaded }
-            compose.waitForIdle()
-            val button = compose.onNodeWithTag("alt_text_button")
-            val bounds = button.getUnclippedBoundsInRoot()
-            assertTrue("Large wrapped label must measure independently of the image", bounds.bottom - bounds.top > 64.dp)
-            button.assertIsDisplayed().performClick()
-            compose.onNodeWithText("A long accessible alt text ❤").assertExists()
-        } finally { loader.shutdown(); client.close() }
-    }
-
-    @Test
     fun fallsBackOnceAndReportsOnlyOriginalSuccess() {
         val calls = CopyOnWriteArrayList<String>()
         val client = HttpClient(MockEngine { request ->
@@ -155,7 +124,7 @@ class ComicViewerTest {
             compose.waitUntil(15_000) { resolved != null }
             assertEquals("https://example.test/viewer_wide.png", resolved)
             assertEquals(1, calls.count { it.endsWith("viewer_wide_2x.png") })
-            compose.onNodeWithTag("alt_text_button").performClick()
+            compose.onNodeWithTag("comic_image").performTouchInput { longClick(Offset(center.x, 40f)) }
             compose.onNodeWithText("A long accessible alt text ❤").assertIsDisplayed()
         } finally { loader.shutdown(); client.close() }
     }
@@ -197,7 +166,7 @@ class ComicViewerTest {
             assertTrue("Pinch must actually zoom the image", scale > 100)
             compose.onNodeWithTag("comic_image").performTouchInput { swipeUp() }
             compose.onNodeWithText("A long accessible alt text ❤").assertDoesNotExist()
-            compose.onNodeWithTag("alt_text_button").performClick()
+            compose.onNodeWithTag("comic_image").performTouchInput { longClick(Offset(center.x, 40f)) }
             compose.onNodeWithText("A long accessible alt text ❤").assertIsDisplayed()
         } finally { loader.shutdown(); client.close() }
     }

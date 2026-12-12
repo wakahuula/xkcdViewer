@@ -15,7 +15,7 @@ fun AboutScreen(onBack: () -> Unit, onContributors: () -> Unit, onLicenses: () -
     AppPage(stringResource(Res.string.about_this_app), onBack) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item { Text(APP_NAME, style = MaterialTheme.typography.headlineLarge) }
-            item { Text(stringResource(Res.string.built_by)) }
+            item { Text(stringResource(Res.string.built_by_kmp)) }
             item { Text(stringResource(Res.string.xkcd_license)) }
             item { TextButton(onClick = { onWebsite("https://xkcd.com/") }) { Text("xkcd.com") } }
             item { Text(stringResource(Res.string.launcher_icon)) }

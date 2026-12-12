@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="built_by_kmp">Kosta Stoupasに❤とKotlin Multiplatformで作りました。</string>
+    <string name="platform_action_failed">この操作を開けませんでした。もう一度お試しください。</string>
+    <string name="back">戻る</string>
+    <string name="appearance">外観</string>
+    <string name="dark_theme">ダークテーマ</string>
+    <string name="apply">適用</string>
+    <string name="cache_unknown">キャッシュの使用量を取得できません</string>
+    <string name="cache_usage">メモリ: %1$d KB · ディスク: %2$d KB</string>
+    <string name="clear_favorites_confirmation">保存したお気に入りをすべて削除しますか？</string>
+    <string name="app_license_notice">アプリのソースコード: MITライセンス。Copyright © 2018 Konstantinos Stoupas.</string>
+    <string name="find_comic">コミックを探す</string>
+    <string name="comic_number">コミック番号</string>
+    <string name="open_comic">コミックを開く</string>
+    <string name="cancel">キャンセル</string>
+    <string name="more_actions">その他の操作</string>
+    <string name="settings_write_failed">設定を保存できませんでした。前回保存した設定は変更されていません。</string>
+    <string name="image_load_failed">画像を読み込めませんでした。</string>
+    <string name="settings_import_failed">設定をインポートできませんでした。データは変更されていません。続行する前にもう一度お試しください。</string>
+    <string name="retry">再試行</string>
+    <string name="network_error">コミックを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="invalid_comic_number">有効なコミック番号を入力してください。</string>
+    <string name="comic_not_found">このコミックは見つかりませんでした。</string>
+    <string name="image_saved">画像を保存しました</string>
+    <string name="image_save_failed">画像を保存できませんでした。</string>
+    <string name="show_alt_text">代替テキストを表示</string>
+    <string name="hide_alt_text">代替テキストを隠す</string>
+    <string name="library_licenses">オープンソースライセンス</string>
+    <string name="previous_comic">前のコミック</string>
+    <string name="next_comic">次のコミック</string>
+    <string name="add_favorite">お気に入りに追加</string>
+    <string name="remove_favorite">お気に入りから削除</string>
+    <string name="alt_text_hint">コミックを長押しすると代替テキストが表示されます。</string>
+</resources>

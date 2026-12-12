@@ -33,9 +33,6 @@ class LegacyResourceGeneratorTest {
         }
         assertEquals("Built with ❤ and Flutter by Kosta Stoupas.", readStrings(output.resolve("values/strings.xml"))["built_by"])
         assertArrayEquals(Files.readAllBytes(assets.resolve("contributors.json")), Files.readAllBytes(output.resolve("files/contributors.json")))
-        for ((source, generated) in listOf("Regular" to "regular", "Medium" to "medium", "Bold" to "bold")) {
-            assertArrayEquals(Files.readAllBytes(assets.resolve("fonts/FiraMono-$source.ttf")), Files.readAllBytes(output.resolve("font/fira_mono_$generated.ttf")))
-        }
     }
 
     @Test
@@ -103,10 +100,6 @@ class LegacyResourceGeneratorTest {
         val input = temporary.newFolder().toPath()
         Files.createDirectories(input.resolve("locale"))
         Files.writeString(input.resolve("locale/en-US.json"), english)
-        Files.createDirectories(input.resolve("fonts"))
-        for (weight in listOf("Regular", "Medium", "Bold")) {
-            Files.write(input.resolve("fonts/FiraMono-$weight.ttf"), byteArrayOf(1, 2, 3))
-        }
         Files.writeString(input.resolve("contributors.json"), """{"contributors":[]}""")
         return input
     }

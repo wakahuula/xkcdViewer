@@ -68,6 +68,13 @@ class ComicViewModel(
         }
     }
 
+    fun dismissAltHint() {
+        viewModelScope.launch {
+            val result = settings.setAltHintSeen()
+            mutableState.update { it.copy(settingsWriteFailed = result.isFailure) }
+        }
+    }
+
     private fun request(load: suspend () -> Result<Comic>) {
         val identity = ++generation
         requestJob?.cancel()

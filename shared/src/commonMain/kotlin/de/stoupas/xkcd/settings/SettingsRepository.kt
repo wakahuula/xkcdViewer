@@ -24,7 +24,7 @@ class SettingsRepository(private val storage: SettingsStorage) {
             if (initialized) return@attempt
             val previous = storage.read()?.let { source ->
                 val fields = json.parseToJsonElement(source).jsonObject
-                for (key in listOf("darkTheme", "dataSaver")) {
+                for (key in listOf("darkTheme", "dataSaver", "altHintSeen")) {
                     val value = fields[key]
                     require(value == null || value == JsonNull ||
                         value is JsonPrimitive && !value.isString && value.content in listOf("true", "false")) {
@@ -41,6 +41,7 @@ class SettingsRepository(private val storage: SettingsStorage) {
                 accentArgb = (previous.accentArgb ?: import.accentArgb)?.takeIf { it in 0..0xFFFFFFFF } ?: 0xFF673AB7,
                 dataSaver = previous.dataSaver ?: import.dataSaver ?: false,
                 favorites = (previous.favorites ?: import.favorites ?: emptyList()).filter { it > 0 && it != 404 }.distinct(),
+                altHintSeen = previous.altHintSeen ?: false,
             )
             persist(merged)
             initialized = true
@@ -53,6 +54,7 @@ class SettingsRepository(private val storage: SettingsStorage) {
         it.copy(accentArgb = argb)
     }
     suspend fun setDataSaver(enabled: Boolean) = update { it.copy(dataSaver = enabled) }
+    suspend fun setAltHintSeen() = update { it.copy(altHintSeen = true) }
     suspend fun toggleFavorite(id: Int) = update {
         require(id > 0 && id != 404) { "Invalid comic number" }
         it.copy(favorites = if (id in it.favorites) it.favorites - id else it.favorites + id)
@@ -68,7 +70,7 @@ class SettingsRepository(private val storage: SettingsStorage) {
     }
 
     private suspend fun persist(settings: UserSettings) {
-        val snapshot = Snapshot(1, 1, settings.darkTheme, settings.accentArgb, settings.dataSaver, settings.favorites)
+        val snapshot = Snapshot(1, 1, settings.darkTheme, settings.accentArgb, settings.dataSaver, settings.favorites, settings.altHintSeen)
         storage.write(json.encodeToString(snapshot)).getOrThrow()
         mutableState.value = settings
     }
@@ -90,5 +92,6 @@ class SettingsRepository(private val storage: SettingsStorage) {
         val accentArgb: Long? = null,
         val dataSaver: Boolean? = null,
         val favorites: List<Int>? = null,
+        val altHintSeen: Boolean? = null,
     )
 }

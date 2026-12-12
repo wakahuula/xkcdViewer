@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="built_by_kmp">Építve ❤-vel, Kotlin Multiplatformmal, Kosta Stoupas-tól</string>
+    <string name="platform_action_failed">A művelet nem nyitható meg. Próbáld újra.</string>
+    <string name="back">Vissza</string>
+    <string name="appearance">Megjelenés</string>
+    <string name="dark_theme">Sötét téma</string>
+    <string name="apply">Alkalmaz</string>
+    <string name="cache_unknown">A gyorsítótár mérete nem érhető el</string>
+    <string name="cache_usage">Memória: %1$d KB · Tárhely: %2$d KB</string>
+    <string name="clear_favorites_confirmation">Törlöd az összes mentett kedvencet?</string>
+    <string name="app_license_notice">Az alkalmazás forráskódja: MIT licenc. Copyright © 2018 Konstantinos Stoupas.</string>
+    <string name="find_comic">Képregény keresése</string>
+    <string name="comic_number">Képregény száma</string>
+    <string name="open_comic">Megnyitás</string>
+    <string name="cancel">Mégse</string>
+    <string name="more_actions">További műveletek</string>
+    <string name="settings_write_failed">A beállítások nem menthetők. Az utoljára mentett beállítások változatlanok.</string>
+    <string name="image_load_failed">A kép nem tölthető be.</string>
+    <string name="settings_import_failed">A beállítások nem importálhatók. Az adataid változatlanok. Próbáld újra, mielőtt folytatod.</string>
+    <string name="retry">Újra</string>
+    <string name="network_error">A képregény nem tölthető be. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="invalid_comic_number">Adj meg egy érvényes képregényszámot.</string>
+    <string name="comic_not_found">Ez a képregény nem található.</string>
+    <string name="image_saved">Kép mentve</string>
+    <string name="image_save_failed">A kép nem menthető.</string>
+    <string name="show_alt_text">Alternatív szöveg megjelenítése</string>
+    <string name="hide_alt_text">Alternatív szöveg elrejtése</string>
+    <string name="library_licenses">Nyílt forráskódú licencek</string>
+    <string name="previous_comic">Előző képregény</string>
+    <string name="next_comic">Következő képregény</string>
+    <string name="add_favorite">Hozzáadás a kedvencekhez</string>
+    <string name="remove_favorite">Eltávolítás a kedvencekből</string>
+    <string name="alt_text_hint">Az alternatív szöveghez tartsd lenyomva a képregényt.</string>
+</resources>

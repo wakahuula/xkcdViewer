@@ -90,7 +90,7 @@ class AppNavigationTest {
             compose.onNodeWithText("Comic 12").assertIsDisplayed()
             compose.onNodeWithTag("open_comic_search").assertIsDisplayed()
             compose.onNodeWithTag("toggle_favorite").assertIsDisplayed()
-            compose.onNodeWithTag("alt_text_button").assertIsDisplayed().performClick()
+            compose.onNodeWithTag("comic_image").performTouchInput { longClick() }
             compose.onNodeWithText("Alt").assertIsDisplayed()
         } finally { loader.shutdown(); client.close() }
     }

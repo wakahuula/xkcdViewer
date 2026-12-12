@@ -11,11 +11,6 @@ import kotlinx.serialization.json.jsonObject
 
 private val localePattern = Regex("([a-z]{2,3})-([A-Z]{2})\\.json")
 private val resourceNamePattern = Regex("[a-z][a-z0-9_]*")
-private val fonts = mapOf(
-    "FiraMono-Regular.ttf" to "fira_mono_regular.ttf",
-    "FiraMono-Medium.ttf" to "fira_mono_medium.ttf",
-    "FiraMono-Bold.ttf" to "fira_mono_bold.ttf",
-)
 
 fun generateLegacyResources(inputDir: Path, outputDir: Path) {
     val input = inputDir.toAbsolutePath().normalize()
@@ -27,9 +22,6 @@ fun generateLegacyResources(inputDir: Path, outputDir: Path) {
 
     // Validate all source files before replacing any generated output.
     val locales = readLocales(input)
-    for (name in fonts.keys) {
-        require(Files.isRegularFile(input.resolve("fonts/$name"))) { "Missing source asset: $name" }
-    }
     require(Files.isRegularFile(input.resolve("contributors.json"))) { "Missing source asset: contributors.json" }
     if (Files.exists(output)) {
         Files.walk(output).use { paths ->
@@ -41,10 +33,6 @@ fun generateLegacyResources(inputDir: Path, outputDir: Path) {
         val destination = output.resolve(directory)
         Files.createDirectories(destination)
         Files.writeString(destination.resolve("strings.xml"), stringsXml(strings))
-    }
-    Files.createDirectories(output.resolve("font"))
-    for ((source, destination) in fonts) {
-        Files.copy(input.resolve("fonts/$source"), output.resolve("font/$destination"))
     }
     Files.createDirectories(output.resolve("files"))
     Files.copy(input.resolve("contributors.json"), output.resolve("files/contributors.json"))
@@ -65,11 +53,6 @@ fun verifyLegacyResources(inputDir: Path, outputDir: Path) {
             node.attributes.getNamedItem("name").nodeValue to node.textContent
         }
         require(expected == actual) { "Generated translations differ from their sources: $file" }
-    }
-    for ((source, destination) in fonts) {
-        require(Files.readAllBytes(inputDir.resolve("fonts/$source")).contentEquals(Files.readAllBytes(outputDir.resolve("font/$destination")))) {
-            "Generated font differs from its source: $source"
-        }
     }
     require(Files.readAllBytes(inputDir.resolve("contributors.json")).contentEquals(Files.readAllBytes(outputDir.resolve("files/contributors.json")))) {
         "Generated contributors differ from their source"

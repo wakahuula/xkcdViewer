@@ -47,7 +47,7 @@ class LegacyResourcesPlugin : Plugin<Project> {
         }
         val verification = project.tasks.register("verifyLegacyResources", VerifyLegacyResources::class.java) { task ->
             task.group = "verification"
-            task.description = "Check generated translations, fonts and contributor data against their sources."
+            task.description = "Check generated translations and contributor data against their sources."
             task.inputDirectory.set(generation.flatMap { it.inputDirectory })
             task.generatedDirectory.set(generation.flatMap { it.outputDirectory })
         }

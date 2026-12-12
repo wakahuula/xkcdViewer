@@ -8,4 +8,5 @@ data class UserSettings(
     val accentArgb: Long = 0xFF673AB7,
     val dataSaver: Boolean = false,
     val favorites: List<Int> = emptyList(),
+    val altHintSeen: Boolean = false,
 )

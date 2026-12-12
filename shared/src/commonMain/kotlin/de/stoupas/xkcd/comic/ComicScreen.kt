@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,7 +36,7 @@ fun ComicScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(APP_NAME, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = { Text(APP_NAME, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     if (onBack != null) IconButton(onClick = onBack, modifier = Modifier.testTag("navigate_back")) {
                         Icon(AppIcons.Previous, stringResource(Res.string.back))
@@ -71,18 +72,24 @@ fun ComicScreen(
             )
         },
         bottomBar = {
-            Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-                Row(
-                    Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconButton(onClick = { viewModel.loadAdjacent(-1) }, enabled = available && comic.num > 1) {
-                        Icon(AppIcons.Previous, stringResource(Res.string.previous_comic))
-                    }
-                    TextButton(onClick = { viewModel.loadRandom() }, enabled = !state.loading) { Text(stringResource(Res.string.random)) }
-                    IconButton(onClick = { viewModel.loadAdjacent(1) }, enabled = available) {
-                        Icon(AppIcons.Next, stringResource(Res.string.next_comic))
-                    }
+            Row(
+                Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 24.dp, vertical = 8.dp).wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val stepColors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                )
+                FilledTonalIconButton(onClick = { viewModel.loadAdjacent(-1) }, enabled = available && comic.num > 1, colors = stepColors, modifier = Modifier.size(56.dp)) {
+                    Icon(AppIcons.Previous, stringResource(Res.string.previous_comic))
+                }
+                FilledTonalButton(onClick = { viewModel.loadRandom() }, enabled = !state.loading, contentPadding = PaddingValues(horizontal = 32.dp), modifier = Modifier.heightIn(min = 56.dp)) {
+                    Icon(AppIcons.Shuffle, null)
+                    Spacer(Modifier.width(12.dp))
+                    Text(stringResource(Res.string.random), style = MaterialTheme.typography.titleMedium)
+                }
+                FilledTonalIconButton(onClick = { viewModel.loadAdjacent(1) }, enabled = available, colors = stepColors, modifier = Modifier.size(56.dp)) {
+                    Icon(AppIcons.Next, stringResource(Res.string.next_comic))
                 }
             }
         },
@@ -91,10 +98,10 @@ fun ComicScreen(
         val compact = maxHeight < 280.dp
         Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (comic != null) {
-                Row(Modifier.widthIn(max = 840.dp).fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = if (compact) 0.dp else 4.dp, bottom = if (compact) 0.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.widthIn(max = 840.dp).fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = if (compact) 0.dp else 4.dp, bottom = if (compact) 0.dp else 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        if (!compact) Text("#${comic.num} · ${comic.year}-${comic.month.padStart(2, '0')}-${comic.day.padStart(2, '0')}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(comic.title, style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge, maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis)
+                        if (!compact) Text("#${comic.num} · ${comic.year}-${comic.month.padStart(2, '0')}-${comic.day.padStart(2, '0')}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(comic.title, style = if (compact) MaterialTheme.typography.titleMedium else MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, maxLines = if (compact) 1 else 2, overflow = TextOverflow.Ellipsis)
                     }
                     val favorite = comic.num in settings.favorites
                     IconToggleButton(checked = favorite, onCheckedChange = { viewModel.toggleFavorite() }, enabled = available, modifier = Modifier.testTag("toggle_favorite")) {
@@ -116,13 +123,21 @@ fun ComicScreen(
             }
             if (state.settingsWriteFailed) Text(stringResource(Res.string.settings_write_failed), modifier = Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error)
             if (comic != null) {
-                Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.weight(1f).widthIn(max = 840.dp).fillMaxWidth()) {
-                    ComicViewer(comic, settings.dataSaver, viewModel::resolvedImage)
+                Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.weight(1f).widthIn(max = 840.dp).fillMaxWidth().padding(horizontal = 12.dp)) {
+                    ComicViewer(comic, settings.dataSaver, viewModel::resolvedImage, onAltTextShown = { if (!settings.altHintSeen) viewModel.dismissAltHint() })
                 }
             } else if (state.loading) {
                 Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             }
         }
+            if (!settings.altHintSeen && comic != null && !compact) {
+                Surface(color = MaterialTheme.colorScheme.inverseSurface, shape = MaterialTheme.shapes.large, modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 8.dp).widthIn(max = 480.dp).testTag("alt_hint")) {
+                    Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(Res.string.alt_text_hint), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+                        TextButton(onClick = viewModel::dismissAltHint, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.inversePrimary), modifier = Modifier.testTag("alt_hint_dismiss")) { Text("OK") }
+                    }
+                }
+            }
         }
     }
     if (search) ComicSearchDialog(onDismiss = { search = false }, onSelect = viewModel::select)

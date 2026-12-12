@@ -22,7 +22,7 @@ fun LicensesScreen(source: LicenseSource, onBack: () -> Unit) {
     LaunchedEffect(source, attempt) {
         failed = false
         try {
-            bundled = listOf("xkcdViewer" to "app_license.txt", "Fira Mono" to "fira_mono_license.txt").map { (name, file) ->
+            bundled = listOf("xkcdViewer" to "app_license.txt", "Inter" to "inter_license.txt").map { (name, file) ->
                 name to Res.readBytes("files/$file").decodeToString()
             }
             libraries = Libs.Builder().withJson(source.readJson()).build()

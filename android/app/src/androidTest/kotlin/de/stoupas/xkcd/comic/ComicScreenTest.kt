@@ -66,6 +66,24 @@ class ComicScreenTest {
     }
 
     @Test
+    fun altTextHintIsShownUntilDismissed() {
+        val settings = settings()
+        val vm = ComicViewModel(ComicRepository(TestApi()), settings)
+        val (loader, client) = loader()
+        try {
+            compose.setContent { MaterialTheme { CompositionLocalProvider(LocalComicImageLoader provides loader) {
+                val current by settings.state.collectAsState()
+                ComicScreen(vm, current, {}, {}, {}, { _, _ -> }, {})
+            } } }
+            compose.waitUntil(10_000) { vm.state.value.comic != null }
+            compose.onNodeWithTag("alt_hint").assertIsDisplayed()
+            compose.onNodeWithTag("alt_hint_dismiss").performClick()
+            compose.waitUntil(10_000) { settings.state.value.altHintSeen }
+            compose.onNodeWithTag("alt_hint").assertDoesNotExist()
+        } finally { vm.viewModelScope.cancel(); loader.shutdown(); client.close() }
+    }
+
+    @Test
     fun failureIsVisibleAndRetryRecovers() {
         val api = TestApi().apply { fail = true }
         val settings = settings()
