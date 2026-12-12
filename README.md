@@ -1,6 +1,6 @@
 # xkcdViewer
 
-[![Android CI](https://github.com/wakahuula/xkcdViewer/actions/workflows/android.yml/badge.svg?branch=compose-migration)](https://github.com/wakahuula/xkcdViewer/actions/workflows/android.yml)
+[![Android CI](https://github.com/wakahuula/xkcdViewer/actions/workflows/android.yml/badge.svg?branch=master)](https://github.com/wakahuula/xkcdViewer/actions/workflows/android.yml)
 [![Stargazers](https://img.shields.io/github/stars/wakahuula/xkcdViewer.svg?branch=master)](https://github.com/wakahuula/xkcdViewer/stargazers)
 [![Forks](https://img.shields.io/github/forks/wakahuula/xkcdViewer.svg?branch=master)](https://github.com/wakahuula/xkcdViewer/network)
 [![Issues](https://img.shields.io/github/issues/wakahuula/xkcdViewer.svg?branch=master)](https://github.com/wakahuula/xkcdViewer/issues)
